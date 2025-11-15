@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculatrice de Bienvenue</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 300px;
+      text-align: center;
+    }
+
+    input {
+      margin: 10px 0;
+      padding: 8px;
+      width: 90%;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+      background: #007BFF;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .result {
+      margin-top: 20px;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Mini Calculatrice</h2>
+    <input type="text" id="nom" placeholder="Entrez votre nom" />
+    <input type="number" id="nombre1" placeholder="Premier nombre" />
+    <input type="number" id="nombre2" placeholder="Deuxième nombre" />
+    <br>
+    <button onclick="calculer()">Calculer</button>
+
+    <div class="result" id="resultat"></div>
+  </div>
+
+  <script>
+    function calculer() {
+      const nom = document.getElementById('nom').value;
+      const n1 = parseFloat(document.getElementById('nombre1').value);
+      const n2 = parseFloat(document.getElementById('nombre2').value);
+
+      if (isNaN(n1) || isNaN(n2) || nom.trim() === "") {
+        document.getElementById('resultat').innerHTML = "❌ Veuillez remplir tous les champs.";
+        return;
+      }
+
+      const somme = n1 + n2;
+      const soustraction = n1 - n2;
+      const multiplication = n1 * n2;
+      const division = (n2 !== 0) ? (n1 / n2).toFixed(2) : "Impossible (division par 0)";
+      
+      let message = `<strong>Bienvenue, ${nom} !</strong><br><br>`;
+      message += `${n1} + ${n2} = ${somme}<br>`;
+      message += `${n1} - ${n2} = ${soustraction}<br>`;
+      message += `${n1} × ${n2} = ${multiplication}<br>`;
+      message += `${n1} ÷ ${n2} = ${division}<br><br>`;
+      message += somme > 100 ? "🔥 <strong>Gros total !</strong>" : "✅ <strong>Petite somme.</strong>";
+
+      document.getElementById('resultat').innerHTML = message;
+    }
+  </script>
+
+</body>
+</html>
